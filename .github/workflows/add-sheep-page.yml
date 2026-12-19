@@ -1,0 +1,20 @@
+name: add-sheep-page
+on:
+  push:
+    paths:
+      - ".github/workflows/add-sheep-page.yml"
+permissions:
+  contents: write
+jobs:
+  add-page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download page
+        run: curl -fsSL "https://aka.doubaocdn.com/s/7OiYLiJjMZ" -o "羊年新春盛典.html"
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "羊年新春盛典.html"
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "添加羊年新春盛典互动页"; git push; fi
